@@ -12,6 +12,11 @@ pending; treat this as an evaluation build until they are finalized.
 - `THIRD-PARTY-NOTICES.md` - runtime license inventory and obligations.
 - `SHA256SUMS.txt` - SHA-256 checksums for release assets.
 
+## Manuals
+
+- [Installer Manual](manual/INSTALLER.md)
+- [Settings and Operations Manual](manual/SETTINGS.md)
+
 ## Highlights
 
 - Access control, door control, panels/readers, cardholders, access levels,

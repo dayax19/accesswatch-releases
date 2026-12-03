@@ -13,6 +13,12 @@ See the **Releases** page:
 - `AccessWatch-1.4.0-setup.exe` - Windows installer (recommended).
 - `AccessWatch-1.4.0-portable-win-x64.zip` - portable build with legal folder.
 
+## Manuals
+
+- [Installer Manual](manual/INSTALLER.md) - download, install, portable, silent install, uninstall, SmartScreen.
+- [Settings and Operations Manual](manual/SETTINGS.md) - database, SQL Server, backup, CCTV, environment, access control, integrations, troubleshooting.
+- [Manual index](manual/README.md)
+
 ## Requirements
 
 - 64-bit Windows 10 or newer (Windows 10 build 19045 tested).
