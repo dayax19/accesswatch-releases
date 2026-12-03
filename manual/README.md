@@ -1,9 +1,9 @@
-# AccessWatch 1.5.0 Manuals
+# AccessWatch 1.5.1 Manuals
 
 - [Installer Manual](INSTALLER.md) - installation types, database and sample-data choices, portable, silent install, uninstall, unsigned warning.
 - [Settings and Operations Manual](SETTINGS.md) - database, SQL Server, backup, CCTV, environment, access control, integrations, troubleshooting.
 
-These manuals describe **AccessWatch 1.5.0**. They are supplementary to the
+These manuals describe **AccessWatch 1.5.1**. They are supplementary to the
 offline Help Center inside the application (press **F1**).
 
 Support: support.accesswatch@gmail.com  

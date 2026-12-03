@@ -1,6 +1,6 @@
-# AccessWatch 1.5.0 - Installer Manual
+# AccessWatch 1.5.1 - Installer Manual
 
-**Version:** 1.5.0  
+**Version:** 1.5.1  
 **Last updated:** 3 December 2026  
 **Support:** support.accesswatch@gmail.com  
 **Website:** https://virtualtech.id/
@@ -26,8 +26,8 @@ Use the official GitHub Releases page:
 
 https://github.com/dayax19/accesswatch-releases/releases/latest
 
-- `AccessWatch-1.5.0-setup.exe` - recommended for normal installation.
-- `AccessWatch-1.5.0-portable-win-x64.zip` - extract and run; no installer.
+- `AccessWatch-1.5.1-setup.exe` - recommended for normal installation.
+- `AccessWatch-1.5.1-portable-win-x64.zip` - extract and run; no installer.
 
 ### Unsigned binary warning
 
@@ -37,7 +37,7 @@ The current binaries are **not code-signed**. Windows SmartScreen may show
 Verify SHA-256 before running:
 
 ```powershell
-Get-FileHash .\AccessWatch-1.5.0-setup.exe -Algorithm SHA256
+Get-FileHash .\AccessWatch-1.5.1-setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -46,13 +46,20 @@ release page. Do not disable SmartScreen globally.
 
 ## 2. Install with setup.exe
 
-1. Run `AccessWatch-1.5.0-setup.exe`.
+1. Run `AccessWatch-1.5.1-setup.exe`.
 2. The first page is the **AccessWatch EULA**. Read the summary and select
    "Saya menyetujui EULA / I accept the EULA".
-3. Choose an **installation type** (see below).
-4. Choose the **database** (SQLite or SQL Server).
-5. Choose whether to include **sample data**.
-6. Continue through the wizard and finish.
+3. Choose an **installation type** (see below). This comes before the folder
+   page so Upgrade can reuse the existing installation path.
+4. For Full, Client or Database, choose the destination folder (default
+   `C:\Program Files\AccessWatch`). Upgrade skips this page and reuses the
+   detected path.
+5. For Custom, choose the desktop console and/or poll service on the component
+   page.
+6. Choose the **database** (SQLite or SQL Server) and whether to include
+   **sample data**. Upgrade skips both pages and keeps the existing database
+   configuration.
+7. Continue through the wizard and finish.
 
 The installer:
 
@@ -71,12 +78,19 @@ The installer:
 | Full installation | Desktop console + poll service | A standalone production workstation or the same PC that also polls panels. |
 | Client workstation | Desktop console only | The database is on a shared SQL Server; another host runs the poll service. |
 | Database / poll service host | Poll service only; no desktop console | A server keeps polling panels and owns the database connection. |
-| Upgrade an existing installation | Same components as before | You are replacing an older AccessWatch build and want to keep data and settings. |
+| Upgrade an existing installation | Same components as the detected installation | You are replacing an older AccessWatch build and want to keep data, settings and service configuration. |
 | Custom installation | Choose console and/or service | Unusual deployments. |
 
 The poll service task is available when the service component is selected. It is
-checked by default. Setup saves the database configuration first, then installs
-and starts the service.
+checked by default. Upgrade preselects the components and service task recorded
+by the previous installation. Setup saves the database configuration first,
+then installs and starts the service.
+
+The installer detects an existing installation through its uninstall registry
+entry and preselects **Upgrade**. Upgrade reuses the installed folder and skips
+the folder, component, database and sample-data pages. If you choose Full or
+Client over an existing installation, the installer explains the difference
+instead of showing a generic "folder exists" warning.
 
 ## 3. Database choice
 
@@ -126,7 +140,7 @@ production.
 
 ## 5. Portable build
 
-1. Extract `AccessWatch-1.5.0-portable-win-x64.zip`.
+1. Extract `AccessWatch-1.5.1-portable-win-x64.zip`.
 2. Read `README-FIRST.txt`.
 3. Run `AccessWatch.App.exe`.
 
@@ -148,24 +162,24 @@ operator is responsible for ensuring the EULA is accepted.
 
 ```powershell
 # Full install, SQLite, empty database
-Start-Process .\AccessWatch-1.5.0-setup.exe -Wait -ArgumentList `
+Start-Process .\AccessWatch-1.5.1-setup.exe -Wait -ArgumentList `
   '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TYPE=full ' +
   '/DBPROVIDER=sqlite /DBSEED=0'
 
 # Client workstation on SQL Server with Windows authentication
-Start-Process .\AccessWatch-1.5.0-setup.exe -Wait -ArgumentList `
+Start-Process .\AccessWatch-1.5.1-setup.exe -Wait -ArgumentList `
   '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TYPE=client ' +
   '/DBPROVIDER=sqlserver /DBSERVER=sql01\ACCESSWATCH /DBNAME=AccessWatch ' +
   '/DBWINAUTH=1 /DBSEED=0'
 
 # Database / poll service host with a SQL login
-Start-Process .\AccessWatch-1.5.0-setup.exe -Wait -ArgumentList `
+Start-Process .\AccessWatch-1.5.1-setup.exe -Wait -ArgumentList `
   '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TYPE=database ' +
   '/DBPROVIDER=sqlserver /DBSERVER=sql01 /DBNAME=AccessWatch ' +
   '/DBWINAUTH=0 /DBUSER=accesswatch_app /DBPASSWORD=... /DBSEED=0'
 
 # Upgrade an existing installation and keep database.json
-Start-Process .\AccessWatch-1.5.0-setup.exe -Wait -ArgumentList `
+Start-Process .\AccessWatch-1.5.1-setup.exe -Wait -ArgumentList `
   '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TYPE=upgrade'
 ```
 

@@ -1,6 +1,6 @@
 # AccessWatch Releases
 
-**AccessWatch 1.5.0** - access control, CCTV, environment, alarm, mustering, and reporting console.
+**AccessWatch 1.5.1** - access control, CCTV, environment, alarm, mustering, and reporting console.
 
 AccessWatch is **proprietary freeware, closed source**. It is free to use for
 internal purposes under the EULA. It is **not open source**; source code is not
@@ -10,8 +10,8 @@ distributed in this repository.
 
 See the **Releases** page:
 
-- `AccessWatch-1.5.0-setup.exe` - Windows installer (recommended).
-- `AccessWatch-1.5.0-portable-win-x64.zip` - portable build with legal folder.
+- `AccessWatch-1.5.1-setup.exe` - Windows installer (recommended).
+- `AccessWatch-1.5.1-portable-win-x64.zip` - portable build with legal folder.
 
 ## Manuals
 
@@ -28,9 +28,9 @@ See the **Releases** page:
 
 ## Install
 
-1. Download `AccessWatch-1.5.0-setup.exe`.
+1. Download `AccessWatch-1.5.1-setup.exe`.
 2. Run it and accept the EULA.
-3. Choose the installation type, database and sample-data option in the installer.
+3. Choose the installation type first, then the folder, database and sample-data options. Upgrade reuses the detected folder and existing settings.
 4. Sign in with the operator account.
 
 Portable: extract the ZIP, read `README-FIRST.txt`, and run
@@ -44,14 +44,14 @@ These binaries are not code-signed yet. Windows SmartScreen may show
 Verify the SHA-256 before running:
 
 ```powershell
-Get-FileHash .\AccessWatch-1.5.0-setup.exe -Algorithm SHA256
+Get-FileHash .\AccessWatch-1.5.1-setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
 Expected hashes for this release:
 
-- `AccessWatch-1.5.0-setup.exe`: `7aa81632c212605f61bcbcc63aae7a22e15d01089abc41d9fd4fed5d823a89d2`
-- `AccessWatch-1.5.0-portable-win-x64.zip`: `983858e01e4b40d30bd889013527feda346f7d5e18cb55b110213129fcacddc6`
+- `AccessWatch-1.5.1-setup.exe`: `8c9d895cbc12f59319238b842c3febc3b97a0bc9e993723ec9d9b67eb4360691`
+- `AccessWatch-1.5.1-portable-win-x64.zip`: `17baef203536940266600299072a98c889a3965b56586d7a03c81c5029023754`
 
 If the hash matches and you downloaded from this official release page, you may
 choose "More info" > "Run anyway". Do not disable SmartScreen globally.
