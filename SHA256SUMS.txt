@@ -1,2 +1,2 @@
-4098743e2e5dcc1089ebfc344bf07a2ad97f4afeca12bdb92673ad9ef0cb7a3d  AccessWatch-1.4.0-setup.exe
-6640c35f52cd2b995c6173dd601a9300cdf50ef4cb9e416ed5129255673e8db4  AccessWatch-1.4.0-portable-win-x64.zip
+7aa81632c212605f61bcbcc63aae7a22e15d01089abc41d9fd4fed5d823a89d2  AccessWatch-1.5.0-setup.exe
+983858e01e4b40d30bd889013527feda346f7d5e18cb55b110213129fcacddc6  AccessWatch-1.5.0-portable-win-x64.zip

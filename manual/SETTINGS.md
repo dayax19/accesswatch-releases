@@ -1,6 +1,6 @@
-# AccessWatch 1.4.0 - Settings and Operations Manual
+# AccessWatch 1.5.0 - Settings and Operations Manual
 
-**Version:** 1.4.0  
+**Version:** 1.5.0  
 **Last updated:** 3 December 2026  
 **Support:** support.accesswatch@gmail.com  
 **Website:** https://virtualtech.id/
@@ -17,22 +17,54 @@ manual, press **F1** or open **Help & Support**.
 
 ## 2. Database: SQLite or SQL Server
 
+The installer asks for the database and sample-data choice before the first
+start. The same choices remain available in **Deployment & Workstations** and
+the portable first-run window.
+
 ### SQLite
 
 - Recommended for one workstation.
-- Data is stored in the AccessWatch data directory.
+- Data is stored in the AccessWatch data directory
+  (`C:\ProgramData\AccessWatch\accesswatch.db` for installed builds).
 - File backups, integrity checks, and optimization are available from the
   Backup page.
 
 ### SQL Server
 
 - Recommended for shared/multi-workstation deployments.
-- Choose SQL Server during first-run setup or in **Deployment & Workstations**.
+- Choose SQL Server during installation, first-run setup, or in
+  **Deployment & Workstations**.
 - Test the connection before saving.
 - The login needs read/write and schema-change permissions. The included
   `grant-sqlserver-access.ps1` helper can grant `db_datareader`,
   `db_datawriter`, and `db_ddladmin` to a Windows account.
 - SQL Server uses native backup/restore, not the app's SQLite file backup.
+
+### Sample data
+
+- **Sample data: yes** seeds a demo site, controllers, doors, readers, cards,
+  access levels, schedules and event history.
+- **Sample data: no** seeds one site, the `admin` account and preference
+  defaults only. Add real hardware and people afterwards.
+- The choice is stored in `database.json` and applies when the schema is first
+  created. Changing it later does not delete or recreate existing data.
+
+### Headless database configuration
+
+Deployment tools can save the provider and sample-data choice without opening
+the console:
+
+```powershell
+AccessWatch.App.exe --configure-database sqlserver `
+  --connection "Server=sql01;Database=AccessWatch;Integrated Security=True;" `
+  --seed-sample-data no --data-dir "C:\ProgramData\AccessWatch"
+
+# Create the schema immediately instead of waiting for the next start
+AccessWatch.App.exe --configure-database sqlite --seed-sample-data no --initialize
+```
+
+Use `--connection-file <path>` instead of `--connection` when a password may
+contain quotes or semicolons. The file is deleted after it is read.
 
 ### SQLite to SQL Server data migration
 
@@ -238,7 +270,8 @@ button.
   a DBA review.
 - No HA/failover testing on this machine.
 - Windows 11/Server is supported by design but not certified on this machine.
-- Installer installation modes and service installation are not yet implemented.
+- Legacy per-user SQLite installs are not migrated automatically to
+  `%ProgramData%`.
 - Legal documents are a draft and require counsel review.
 
 ## 17. Support

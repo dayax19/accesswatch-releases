@@ -1,6 +1,6 @@
-﻿# AccessWatch Releases
+# AccessWatch Releases
 
-**AccessWatch 1.4.0** - access control, CCTV, environment, alarm, mustering, and reporting console.
+**AccessWatch 1.5.0** - access control, CCTV, environment, alarm, mustering, and reporting console.
 
 AccessWatch is **proprietary freeware, closed source**. It is free to use for
 internal purposes under the EULA. It is **not open source**; source code is not
@@ -10,8 +10,8 @@ distributed in this repository.
 
 See the **Releases** page:
 
-- `AccessWatch-1.4.0-setup.exe` - Windows installer (recommended).
-- `AccessWatch-1.4.0-portable-win-x64.zip` - portable build with legal folder.
+- `AccessWatch-1.5.0-setup.exe` - Windows installer (recommended).
+- `AccessWatch-1.5.0-portable-win-x64.zip` - portable build with legal folder.
 
 ## Manuals
 
@@ -23,14 +23,14 @@ See the **Releases** page:
 
 - 64-bit Windows 10 or newer (Windows 10 build 19045 tested).
 - SQLite (local) or SQL Server 2019+ (server deployment).
-- VLC/LibVLC is optional; CCTV features require it.
+- The installer bundles libVLC 3.0.24; an external VLC installation is optional.
 - Administrator rights for the installer.
 
 ## Install
 
-1. Download `AccessWatch-1.4.0-setup.exe`.
+1. Download `AccessWatch-1.5.0-setup.exe`.
 2. Run it and accept the EULA.
-3. Choose SQLite or SQL Server on first launch.
+3. Choose the installation type, database and sample-data option in the installer.
 4. Sign in with the operator account.
 
 Portable: extract the ZIP, read `README-FIRST.txt`, and run
@@ -44,14 +44,14 @@ These binaries are not code-signed yet. Windows SmartScreen may show
 Verify the SHA-256 before running:
 
 ```powershell
-Get-FileHash .\AccessWatch-1.4.0-setup.exe -Algorithm SHA256
+Get-FileHash .\AccessWatch-1.5.0-setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
 Expected hashes for this release:
 
-- `AccessWatch-1.4.0-setup.exe`: `4098743e2e5dcc1089ebfc344bf07a2ad97f4afeca12bdb92673ad9ef0cb7a3d`
-- `AccessWatch-1.4.0-portable-win-x64.zip`: `6640c35f52cd2b995c6173dd601a9300cdf50ef4cb9e416ed5129255673e8db4`
+- `AccessWatch-1.5.0-setup.exe`: `7aa81632c212605f61bcbcc63aae7a22e15d01089abc41d9fd4fed5d823a89d2`
+- `AccessWatch-1.5.0-portable-win-x64.zip`: `983858e01e4b40d30bd889013527feda346f7d5e18cb55b110213129fcacddc6`
 
 If the hash matches and you downloaded from this official release page, you may
 choose "More info" > "Run anyway". Do not disable SmartScreen globally.

@@ -2,7 +2,7 @@
 
 **Version:** 1.0  
 **Audit date:** 3 December 2026  
-**Product:** AccessWatch 1.4.0  
+**Product:** AccessWatch 1.5.0  
 **AccessWatch rights holder:** CV Virtual / Virtualtech.id  
 **Website:** https://virtualtech.id/  
 **Email:** support.accesswatch@gmail.com
@@ -42,9 +42,9 @@ This is not a final legal audit. Counsel and the release team must re-verify bef
 | SQLite | SQLite native | Public Domain | No attribution required; include notice for transparency |
 | SQLitePCLRaw | bundle/config/core/provider | Apache-2.0 | Include LICENSE and NOTICE if present |
 | LibVLCSharp | LibVLCSharp, LibVLCSharp.WPF | LGPL-2.1-or-later | Include notice, source access, replacement rights |
-| VLC/libVLC | VLC engine | GPL-2.0-or-later / LGPL-2.1-or-later as distributed by VideoLAN | Not bundled; user installs separately |
+| VLC/libVLC | VLC engine | GPL-2.0-or-later / LGPL-2.1-or-later as distributed by VideoLAN | Release build bundles VLC 3.0.24 with license/notice/source offer; detection-only builds use external VLC |
 
-**Main finding:** No bundled runtime component under GPL/AGPL was identified. VLC/libVLC is not bundled; AccessWatch uses an external VLC installation.
+**Main finding:** The default AccessWatch build does not bundle VLC/libVLC and uses an external VLC installation. An optional `-BundleVlc` build includes an unmodified libVLC runtime under `vlc/`; that build must include the VLC license/source notice and comply with GPL/LGPL obligations.
 
 ---
 
@@ -88,7 +88,7 @@ The following list comes from the dependency graph and publish folder. Versions 
 
 ### 3.3 Optional external components
 
-- **VLC / libVLC** — not bundled. AccessWatch uses a VLC/LibVLC installation on the workstation. VLC is distributed by VideoLAN under GPL-2.0-or-later and/or LGPL-2.1-or-later for certain components. The user is responsible for complying with VLC’s license.
+- **VLC / libVLC** - the default release build bundles an unmodified libVLC 3.0.24 (64-bit) runtime under `vlc/`. VLC is distributed by VideoLAN under GPL-2.0-or-later and/or LGPL-2.1-or-later for certain components. The bundled build includes `vlc/COPYING.txt` and `vlc/VLC-NOTICE.txt` with the corresponding-source URL and a written offer. Anyone redistributing the build is responsible for complying with VLC's license.
 - **SQL Server / SQL Server client** — Microsoft components; SQL Server license applies separately.
 - **LDAP/AD, VMS, SMS gateway, SIEM, webhook** — third-party services configured by the user; their own licenses/policies apply.
 
@@ -151,7 +151,7 @@ Key obligations:
 
 ### 4.5 GPL/AGPL
 
-No bundled GPL/AGPL component was identified. **Warning:** if VLC/libVLC is bundled in the future, GPL obligations may arise. Do not bundle VLC without a license audit and decision.
+The default build does not bundle GPL/AGPL components. The optional `-BundleVlc` build includes unmodified VLC/libVLC, which is GPL/LGPL; include VLC's `COPYING.txt`, `VLC-NOTICE.txt`, and source offer, and comply with all applicable obligations.
 
 ### 4.6 Public Domain (SQLite)
 
@@ -164,7 +164,7 @@ SQLite requires no attribution, but a notice is included for transparency.
 1. Include this document in the installer, application folder, and **About > Third-Party Notices**.
 2. Include full license texts for MIT, Apache-2.0, PostgreSQL, LGPL-2.1, and the SQLite notice.
 3. For LibVLCSharp, provide source access and DLL replacement mechanism.
-4. Ensure VLC is not bundled; if bundled, audit GPL and provide source.
+4. For the optional bundled VLC build, include `vlc/COPYING.txt`, `vlc/VLC-NOTICE.txt`, and the VLC source offer; the default build does not bundle VLC.
 5. Re-audit the dependency graph each release.
 6. Ensure `artifacts/publish` does not contain unnecessary development/test packages.
 7. Keep audit evidence (date, version, deps.json, hashes).
@@ -193,7 +193,7 @@ Website: https://virtualtech.id/
 - [ ] Identify licenses and obligations.
 - [ ] Check Apache NOTICE.
 - [ ] Check LGPL source/replacement.
-- [ ] Check whether VLC is bundled.
+- [x] VLC/libVLC 3.0.24 is bundled in the release build with license, notice and source offer.
 - [ ] Check for GPL/AGPL.
 - [ ] Include license texts in the installer.
 - [ ] Link notices in About.

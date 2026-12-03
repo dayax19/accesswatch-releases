@@ -1,6 +1,6 @@
-# AccessWatch 1.4.0 - Installer Manual
+# AccessWatch 1.5.0 - Installer Manual
 
-**Version:** 1.4.0  
+**Version:** 1.5.0  
 **Last updated:** 3 December 2026  
 **Support:** support.accesswatch@gmail.com  
 **Website:** https://virtualtech.id/
@@ -16,7 +16,8 @@
   machine.
 - Administrator rights for the installer.
 - SQLite for a single workstation, or SQL Server 2019+ for a shared database.
-- VLC/LibVLC is optional. CCTV features require VLC installed separately.
+- VLC is optional. The bundled build includes an unmodified libVLC runtime; the
+  detection-only build uses an existing VLC installation.
 - 1366 x 768 or higher screen resolution is recommended.
 
 ### Download
@@ -25,8 +26,8 @@ Use the official GitHub Releases page:
 
 https://github.com/dayax19/accesswatch-releases/releases/latest
 
-- `AccessWatch-1.4.0-setup.exe` - recommended for normal installation.
-- `AccessWatch-1.4.0-portable-win-x64.zip` - extract and run; no installer.
+- `AccessWatch-1.5.0-setup.exe` - recommended for normal installation.
+- `AccessWatch-1.5.0-portable-win-x64.zip` - extract and run; no installer.
 
 ### Unsigned binary warning
 
@@ -36,7 +37,7 @@ The current binaries are **not code-signed**. Windows SmartScreen may show
 Verify SHA-256 before running:
 
 ```powershell
-Get-FileHash .\AccessWatch-1.4.0-setup.exe -Algorithm SHA256
+Get-FileHash .\AccessWatch-1.5.0-setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -45,44 +46,77 @@ release page. Do not disable SmartScreen globally.
 
 ## 2. Install with setup.exe
 
-1. Run `AccessWatch-1.4.0-setup.exe`.
+1. Run `AccessWatch-1.5.0-setup.exe`.
 2. The first page is the **AccessWatch EULA**. Read the summary and select
    "Saya menyetujui EULA / I accept the EULA".
-3. Continue through the wizard.
-4. Finish the installation.
-5. Start AccessWatch from the Start menu or desktop shortcut.
+3. Choose an **installation type** (see below).
+4. Choose the **database** (SQLite or SQL Server).
+5. Choose whether to include **sample data**.
+6. Continue through the wizard and finish.
 
 The installer:
 
 - installs to `C:\Program Files\AccessWatch`;
-- creates Start menu shortcuts;
+- creates Start menu shortcuts for the console;
 - optionally creates a desktop shortcut and sign-in startup entry;
 - registers an uninstaller in **Apps & Features**;
 - installs the legal pack under `legal`;
 - records interactive EULA acceptance in
   `C:\ProgramData\AccessWatch\legal-acceptance.txt`.
 
-## 3. First launch and database choice
+### Installation types
 
-On first launch, AccessWatch asks for the database:
+| Type | Installs | Use when |
+|---|---|---|
+| Full installation | Desktop console + poll service | A standalone production workstation or the same PC that also polls panels. |
+| Client workstation | Desktop console only | The database is on a shared SQL Server; another host runs the poll service. |
+| Database / poll service host | Poll service only; no desktop console | A server keeps polling panels and owns the database connection. |
+| Upgrade an existing installation | Same components as before | You are replacing an older AccessWatch build and want to keep data and settings. |
+| Custom installation | Choose console and/or service | Unusual deployments. |
+
+The poll service task is available when the service component is selected. It is
+checked by default. Setup saves the database configuration first, then installs
+and starts the service.
+
+## 3. Database choice
+
+The installer asks where AccessWatch stores its data. The choice is written to
+`C:\ProgramData\AccessWatch\database.json`; the schema is created on the first
+desktop or service start.
 
 ### SQLite
 
 - Recommended for one workstation.
-- Database file is stored in the AccessWatch data folder.
+- Database file: `C:\ProgramData\AccessWatch\accesswatch.db`.
 - No SQL Server installation is required.
 
 ### SQL Server
 
 - Use for shared/multi-workstation deployments.
-- Enter server, database, and authentication.
-- Test the connection before continuing.
-- The login needs read/write and schema-change permissions. See
-  [Settings Manual](SETTINGS.md).
+- Choose **Windows authentication** or **SQL Server authentication**.
+- Enter server (`host\instance`), database name, and credentials.
+- The database is created on first start if it does not exist.
+- The current account and the poll service account need permission to create
+  the database, create tables and run schema changes.
 
-The database choice is currently made by the application on first launch, not by
-the installer. Full/Client/Database Only/Custom/Upgrade installer modes are not
-implemented yet.
+For Windows authentication and a LocalSystem poll service, grant access once:
+
+```powershell
+& "C:\Program Files\AccessWatch\scripts\grant-sqlserver-access.ps1" `
+  -Server "sql01\ACCESSWATCH" -Database AccessWatch `
+  -Account "NT AUTHORITY\SYSTEM" -CreateDatabase
+```
+
+For SQL Server authentication, put a dedicated SQL login in the installer and
+skip the grant script.
+
+### Sample data
+
+- **Yes** creates a demo site, controllers, doors, readers, cards, access
+  levels, schedules and event history. Use it for evaluation and training.
+- **No** creates one site, one administrator (`admin` / `admin123`) and the
+  preference defaults. Add real sites, doors, operators and cards afterwards.
+  Change the administrator password immediately.
 
 ## 4. Sign in
 
@@ -92,7 +126,7 @@ production.
 
 ## 5. Portable build
 
-1. Extract `AccessWatch-1.4.0-portable-win-x64.zip`.
+1. Extract `AccessWatch-1.5.0-portable-win-x64.zip`.
 2. Read `README-FIRST.txt`.
 3. Run `AccessWatch.App.exe`.
 
@@ -104,24 +138,59 @@ set ACCESSWATCH_DATA_DIR=C:\AccessWatchData
 AccessWatch.App.exe
 ```
 
+The portable build asks for the database and sample-data choice on first launch.
 Deleting the application folder does not delete the data folder.
 
 ## 6. Silent install
 
-```powershell
-Start-Process .\AccessWatch-1.4.0-setup.exe -Wait -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TASKS="
-```
-
 Silent installation does not record interactive EULA acceptance. The deployment
 operator is responsible for ensuring the EULA is accepted.
+
+```powershell
+# Full install, SQLite, empty database
+Start-Process .\AccessWatch-1.5.0-setup.exe -Wait -ArgumentList `
+  '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TYPE=full ' +
+  '/DBPROVIDER=sqlite /DBSEED=0'
+
+# Client workstation on SQL Server with Windows authentication
+Start-Process .\AccessWatch-1.5.0-setup.exe -Wait -ArgumentList `
+  '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TYPE=client ' +
+  '/DBPROVIDER=sqlserver /DBSERVER=sql01\ACCESSWATCH /DBNAME=AccessWatch ' +
+  '/DBWINAUTH=1 /DBSEED=0'
+
+# Database / poll service host with a SQL login
+Start-Process .\AccessWatch-1.5.0-setup.exe -Wait -ArgumentList `
+  '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TYPE=database ' +
+  '/DBPROVIDER=sqlserver /DBSERVER=sql01 /DBNAME=AccessWatch ' +
+  '/DBWINAUTH=0 /DBUSER=accesswatch_app /DBPASSWORD=... /DBSEED=0'
+
+# Upgrade an existing installation and keep database.json
+Start-Process .\AccessWatch-1.5.0-setup.exe -Wait -ArgumentList `
+  '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TYPE=upgrade'
+```
+
+| Parameter | Values | Default |
+|---|---|---|
+| `/TYPE` | `full`, `client`, `database`, `upgrade`, `custom` | `full` |
+| `/DBPROVIDER` | `sqlite`, `sqlserver` | `sqlite` |
+| `/DBSERVER` | SQL Server host or `host\instance` | `localhost` |
+| `/DBNAME` | Database name | `AccessWatch` |
+| `/DBWINAUTH` | `1` Windows authentication, `0` SQL login | `1` |
+| `/DBUSER` | SQL login when `/DBWINAUTH=0` | empty |
+| `/DBPASSWORD` | SQL password when `/DBWINAUTH=0` | empty |
+| `/DBSEED` | `1` include sample data, `0` empty database | `1` |
+
+Use `/TASKS="pollservice"` or `/TASKS=""` to control service registration for a
+custom silent deployment. An upgrade never overwrites an existing
+`database.json`.
 
 ## 7. Uninstall
 
 Open **Settings > Apps > Installed apps > AccessWatch > Uninstall**.
 
-The uninstaller removes application files but does not delete the database,
-backups, photos, maps, or logs. Back up and remove the data folder manually only
-when you intend to erase the workstation history.
+The uninstaller removes application files and the poll service registration but
+does not delete the database, backups, photos, maps, or logs. Back up and remove
+the data folder manually only when you intend to erase the workstation history.
 
 ## 8. Troubleshooting
 
@@ -130,7 +199,8 @@ when you intend to erase the workstation history.
 | SmartScreen warning | Verify SHA-256; choose More info > Run anyway only for the official file |
 | Installer blocked by antivirus | Check the hash; submit a false-positive report; do not disable protection globally |
 | SQL Server connection fails | Check server, database, authentication, firewall, and permissions |
-| CCTV does not start | Install VLC/LibVLC and check the camera stream |
+| Poll service does not start | Grant the SQL Server account access, then `Start-Service AccessWatchPoll` |
+| CCTV does not start | Use the bundled build, install VLC 64-bit, or set `ACCESSWATCH_VLC_DIR` |
 | Forgot password | Use another administrator account; recovery depends on deployment policy |
 | Application error | Note the Error ID, create a support bundle, open Help > Troubleshooting |
 
@@ -138,11 +208,10 @@ Logs: `C:\ProgramData\AccessWatch\logs` or the configured data directory.
 
 ## 9. Current limitations
 
-- Installer installation modes, database selection, sample-data selection, and
-  service installation are not yet implemented.
 - Binary is unsigned.
 - Windows 11/Server is supported by design but not certified on this machine.
-- Service installation is separate from the installer.
+- Legacy per-user SQLite installs are not automatically migrated to
+  `%ProgramData%`; the LocalSystem poll service is not registered for them.
 - Legal documents are a draft and require counsel review.
 
 ## 10. Support
