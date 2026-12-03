@@ -1,7 +1,7 @@
-# AccessWatch 1.4.0 - Release Notes
+﻿# AccessWatch 1.4.0 - Release Notes
 
-**Status:** Public pre-release for evaluation. The legal pack and code signing
-are still being finalized. Do not treat this as a final production certification.
+**Status:** Public release (unsigned). Code signing and legal review are still
+pending; treat this as an evaluation build until they are finalized.
 
 ## What is included
 
@@ -24,7 +24,7 @@ are still being finalized. Do not treat this as a final production certification
 - Help Center with offline manual, screenshots, and support bundle.
 - Error dialog with Error ID and redacted support bundle.
 
-## Unsigned pre-release (important)
+## Unsigned release (important)
 
 These binaries are not code-signed yet. Windows SmartScreen may show
 "Unknown publisher" or "Windows protected your PC".
@@ -75,3 +75,5 @@ Portable: extract the ZIP and read `README-FIRST.txt`.
 
 Copyright (c) 2024-2026 CV Virtual / Virtualtech.id. All rights reserved.
 AccessWatch is proprietary freeware, closed source.
+
+

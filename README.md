@@ -1,4 +1,4 @@
-# AccessWatch Releases
+﻿# AccessWatch Releases
 
 **AccessWatch 1.4.0** - access control, CCTV, environment, alarm, mustering, and reporting console.
 
@@ -30,7 +30,7 @@ See the **Releases** page:
 Portable: extract the ZIP, read `README-FIRST.txt`, and run
 `AccessWatch.App.exe`.
 
-## Unsigned pre-release (important)
+## Unsigned release (important)
 
 These binaries are not code-signed yet. Windows SmartScreen may show
 "Unknown publisher" or "Windows protected your PC".
@@ -68,7 +68,7 @@ certificate is available; it is not a license fee.
 
 ## Status and limitations
 
-- This is a **public pre-release** for evaluation.
+- This is a **public release** (unsigned). Code signing and legal review are still pending; treat it as an evaluation build until they are finalized.
 - Binaries are currently **unsigned**; Windows SmartScreen may warn.
 - Windows 11 and Windows Server 2019/2022+ are supported by design but not
   certified on this machine.
@@ -77,3 +77,5 @@ certificate is available; it is not a license fee.
   yet implemented.
 - Legal documents require counsel review and completion of entity details before
   public publication.
+
+
