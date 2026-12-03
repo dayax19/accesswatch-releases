@@ -1,16 +1,16 @@
-# AccessWatch 1.4.0 " Release Notes
+# AccessWatch 1.4.0 - Release Notes
 
 **Status:** Public pre-release for evaluation. The legal pack and code signing
 are still being finalized. Do not treat this as a final production certification.
 
 ## What is included
 
-- `AccessWatch-1.4.0-setup.exe` " branded Windows installer with EULA first.
-- `AccessWatch-1.4.0-portable-win-x64.zip` " portable build with `legal/` and
+- `AccessWatch-1.4.0-setup.exe` - branded Windows installer with EULA first.
+- `AccessWatch-1.4.0-portable-win-x64.zip` - portable build with `legal/` and
   `README-FIRST.txt`.
-- `EULA.txt` " concise EULA shown by the installer.
-- `THIRD-PARTY-NOTICES.md` " runtime license inventory and obligations.
-- `SHA256SUMS.txt` " SHA-256 checksums for release assets.
+- `EULA.txt` - concise EULA shown by the installer.
+- `THIRD-PARTY-NOTICES.md` - runtime license inventory and obligations.
+- `SHA256SUMS.txt` - SHA-256 checksums for release assets.
 
 ## Highlights
 
@@ -23,17 +23,6 @@ are still being finalized. Do not treat this as a final production certification
   migration, Pro-Watch import.
 - Help Center with offline manual, screenshots, and support bundle.
 - Error dialog with Error ID and redacted support bundle.
-
-## Known limitations
-
-- Binaries are **unsigned**; SmartScreen may warn.
-- Windows 11 and Windows Server 2019/2022+ supported by design, not certified on
-  this machine.
-- Installer installation modes and database/sample-data selection are not yet
-  implemented; database choice happens on first launch.
-- Service installation is separate from this installer.
-- Legal pack is a draft and requires counsel review.
-- Full multi-hour soak/HA failover testing is not completed.
 
 ## Unsigned pre-release (important)
 
@@ -58,6 +47,18 @@ A matching hash proves file integrity, not that the app is risk-free.
 
 Code signing is optional for this free release. It will be added when a
 certificate is available; it is not a license fee.
+
+## Known limitations
+
+- Binaries are **unsigned**; SmartScreen may warn.
+- Windows 11 and Windows Server 2019/2022+ supported by design, not certified on
+  this machine.
+- Installer installation modes and database/sample-data selection are not yet
+  implemented; database choice happens on first launch.
+- Service installation is separate from this installer.
+- Legal pack is a draft and requires counsel review.
+- Full multi-hour soak/HA failover testing is not completed.
+
 ## Install
 
 1. Run `AccessWatch-1.4.0-setup.exe`.
@@ -72,7 +73,5 @@ Portable: extract the ZIP and read `README-FIRST.txt`.
 - Email: support.accesswatch@gmail.com
 - Website: https://virtualtech.id/
 
-Copyright (c) 2024"2026 CV Virtual / Virtualtech.id. All rights reserved.
+Copyright (c) 2024-2026 CV Virtual / Virtualtech.id. All rights reserved.
 AccessWatch is proprietary freeware, closed source.
-
-

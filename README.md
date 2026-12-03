@@ -1,6 +1,6 @@
 # AccessWatch Releases
 
-**AccessWatch 1.4.0** " access control, CCTV, environment, alarm, mustering, and reporting console.
+**AccessWatch 1.4.0** - access control, CCTV, environment, alarm, mustering, and reporting console.
 
 AccessWatch is **proprietary freeware, closed source**. It is free to use for
 internal purposes under the EULA. It is **not open source**; source code is not
@@ -10,8 +10,8 @@ distributed in this repository.
 
 See the **Releases** page:
 
-- `AccessWatch-1.4.0-setup.exe` " Windows installer (recommended).
-- `AccessWatch-1.4.0-portable-win-x64.zip` " portable build with legal folder.
+- `AccessWatch-1.4.0-setup.exe` - Windows installer (recommended).
+- `AccessWatch-1.4.0-portable-win-x64.zip` - portable build with legal folder.
 
 ## Requirements
 
@@ -53,12 +53,13 @@ A matching hash proves file integrity, not that the app is risk-free.
 
 Code signing is optional for this free release. It will be added when a
 certificate is available; it is not a license fee.
+
 ## Legal
 
 - EULA summary: [EULA.txt](EULA.txt)
 - Third-party notices: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 - Full legal pack: included in `legal/` inside the installer and portable ZIP.
-- Copyright (c) 2024"2026 CV Virtual / Virtualtech.id. All rights reserved.
+- Copyright (c) 2024-2026 CV Virtual / Virtualtech.id. All rights reserved.
 
 ## Support
 
@@ -76,5 +77,3 @@ certificate is available; it is not a license fee.
   yet implemented.
 - Legal documents require counsel review and completion of entity details before
   public publication.
-
-
