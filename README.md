@@ -1,6 +1,6 @@
-# AccessWatch Releases
+﻿# AccessWatch Releases
 
-**AccessWatch 1.4.0** — access control, CCTV, environment, alarm, mustering, and reporting console.
+**AccessWatch 1.4.0** â€” access control, CCTV, environment, alarm, mustering, and reporting console.
 
 AccessWatch is **proprietary freeware, closed source**. It is free to use for
 internal purposes under the EULA. It is **not open source**; source code is not
@@ -10,8 +10,8 @@ distributed in this repository.
 
 See the **Releases** page:
 
-- `AccessWatch-1.4.0-setup.exe` — Windows installer (recommended).
-- `AccessWatch-1.4.0-portable-win-x64.zip` — portable build with legal folder.
+- `AccessWatch-1.4.0-setup.exe` â€” Windows installer (recommended).
+- `AccessWatch-1.4.0-portable-win-x64.zip` â€” portable build with legal folder.
 
 ## Requirements
 
@@ -35,7 +35,7 @@ Portable: extract the ZIP, read `README-FIRST.txt`, and run
 - EULA summary: [EULA.txt](EULA.txt)
 - Third-party notices: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 - Full legal pack: included in `legal/` inside the installer and portable ZIP.
-- Copyright © 2024–2026 CV Virtual / Virtualtech.id. All rights reserved.
+- Copyright Â© 2024â€“2026 CV Virtual / Virtualtech.id. All rights reserved.
 
 ## Support
 
@@ -44,7 +44,7 @@ Portable: extract the ZIP, read `README-FIRST.txt`, and run
 
 ## Status and limitations
 
-- This is a **draft private release** for review.
+- This is a **public pre-release** for evaluation.
 - Binaries are currently **unsigned**; Windows SmartScreen may warn.
 - Windows 11 and Windows Server 2019/2022+ are supported by design but not
   certified on this machine.
@@ -53,3 +53,4 @@ Portable: extract the ZIP, read `README-FIRST.txt`, and run
   yet implemented.
 - Legal documents require counsel review and completion of entity details before
   public publication.
+
