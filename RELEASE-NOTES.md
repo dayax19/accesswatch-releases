@@ -1,26 +1,37 @@
-# AccessWatch 1.5.1 - Release Notes
+# AccessWatch 1.5.2 - Release Notes
 
 **Status:** Public release (unsigned). Code signing and legal review are still
 pending; treat this as an evaluation build until they are finalized.
 
-## Changes in 1.5.1
+## Changes in 1.5.2
 
-- Fixed version reporting: the desktop app, poll service, logs, diagnostics,
-  Help Center and OpenAPI document now report the real build version instead
-  of a hardcoded `1.4.0`.
-- **Installation type now comes before the destination folder.** Upgrade reuses
-  the detected installation path and skips the folder, component, database and
-  sample-data pages.
-- The generic Inno "folder exists" warning is replaced by a clear explanation
-  when an existing AccessWatch installation is detected. Full/Client can still
-  replace program files while keeping the data folder; Upgrade keeps settings.
-- Upgrade preselects the components and service task recorded by the previous
-  installation.
-- Improved backup-retention test reliability.
+- **Installer database and sample-data pages are visible again.** Full, Client
+  and Database installations now always show the SQLite/SQL Server choice and
+  the sample-data Yes/No page. Only the Upgrade type skips them.
+- When existing AccessWatch data is detected and Full/Client is selected, the
+  installer explains that the database file is kept but `database.json` is
+  replaced. Choose Upgrade to keep the existing configuration.
+- Installer data-directory detection now respects an existing
+  `ACCESSWATCH_DATA_DIR`, a ProgramData configuration, or a legacy per-user
+  SQLite database, and does not overwrite a custom machine-wide setting.
+- **Environment sensor history now reloads** when the 24-hour/7-day window or
+  the Sensor/Room-average scope changes. The generated change handlers
+  previously had mismatched nullable signatures and were not called.
+- Deployment & Workstations no longer describes SQL Server/PostgreSQL as
+  "planned" or "not implemented". SQL Server is supported and uses EF Core
+  migrations.
+- PostgreSQL is no longer offered in the provider selector. The current schema
+  initializer supports SQLite and SQL Server only.
+- Deployment status messages now describe SQLite schema helpers, SQL Server
+  migrations, and the lack of HA/failover accurately.
+- App and poll-service file metadata now use the publisher
+  "CV Virtual / Virtualtech.id".
+- Removed nullable/redundant comparison build warnings. The application builds
+  with zero warnings.
 
 ## Installer and database choices
 
-- **Installation type** page: Full, Client workstation, Database / poll service
+- **Installation type**: Full, Client workstation, Database / poll service
   host, Upgrade, or Custom.
 - **Installation type is selected before the destination folder.** Upgrade
   detects the existing path and skips the folder, component, database and
@@ -28,15 +39,10 @@ pending; treat this as an evaluation build until they are finalized.
 - **Database** page: SQLite or SQL Server (Windows or SQL Server
   authentication), server, database name and certificate trust.
 - **Sample data** page: demo data or a clean database with a single `admin`
-  account.
-- Silent install parameters for every choice:
-  `/TYPE`, `/DBPROVIDER`, `/DBSERVER`, `/DBNAME`, `/DBWINAUTH`, `/DBUSER`,
-  `/DBPASSWORD`, `/DBSEED`.
-- The installer saves the protected database configuration before the desktop
-  or service starts. It no longer overwrites an existing configuration on
-  upgrade.
-- The poll service is installed and started by setup when the service component
-  and service task are selected. Client-only installs skip service files.
+  account. Sample data is only created when the database is new; existing rows
+  are never deleted.
+- Silent install parameters: `/TYPE`, `/DBPROVIDER`, `/DBSERVER`, `/DBNAME`,
+  `/DBWINAUTH`, `/DBUSER`, `/DBPASSWORD`, `/DBSEED`.
 
 ## Empty production databases
 
@@ -52,20 +58,11 @@ pending; treat this as an evaluation build until they are finalized.
   key.
 - This build bundles an unmodified libVLC 3.0.24 runtime in the `vlc` folder so
   CCTV works offline. VLC license and source notices are included.
-- The installer skips the VLC warning when the bundled runtime is present.
-
-## Headless configuration
-
-- `AccessWatch.App.exe --configure-database ...` and the same switch on
-  `AccessWatch.Service.exe` let deployment tools save the provider,
-  connection string and sample-data choice without opening the console.
-- Connection strings can be passed through a temporary file with
-  `--connection-file` so passwords containing quotes or semicolons survive.
 
 ## What is included
 
-- `AccessWatch-1.5.1-setup.exe` - branded Windows installer with EULA first.
-- `AccessWatch-1.5.1-portable-win-x64.zip` - portable build with `legal/` and
+- `AccessWatch-1.5.2-setup.exe` - branded Windows installer with EULA first.
+- `AccessWatch-1.5.2-portable-win-x64.zip` - portable build with `legal/` and
   `README-FIRST.txt`.
 - `EULA.txt` - concise EULA shown by the installer.
 - `THIRD-PARTY-NOTICES.md` - runtime license inventory and obligations,
@@ -97,14 +94,14 @@ These binaries are not code-signed yet. Windows SmartScreen may show
 Verify the SHA-256 before running:
 
 ```powershell
-Get-FileHash .\AccessWatch-1.5.1-setup.exe -Algorithm SHA256
+Get-FileHash .\AccessWatch-1.5.2-setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
 Expected hashes for this release:
 
-- `AccessWatch-1.5.1-setup.exe`: `8c9d895cbc12f59319238b842c3febc3b97a0bc9e993723ec9d9b67eb4360691`
-- `AccessWatch-1.5.1-portable-win-x64.zip`: `17baef203536940266600299072a98c889a3965b56586d7a03c81c5029023754`
+- `AccessWatch-1.5.2-setup.exe`: `ea04f427d05aaded14c4becbc78a524f0f70fcf7b1ffbe3063f0cd26c35b7da9`
+- `AccessWatch-1.5.2-portable-win-x64.zip`: `3a19880c99171f973612adbc389730968d83ac9f0874c639fb94b5c6ab121a6b`
 
 If the hash matches and you downloaded from this official release page, you may
 choose "More info" > "Run anyway". Do not disable SmartScreen globally.
@@ -120,18 +117,18 @@ certificate is available; it is not a license fee.
   this machine.
 - Legacy per-user SQLite installations are not migrated automatically to
   `%ProgramData%`; the LocalSystem poll service is not registered for them.
-- MSI/enterprise deployment is not provided; use the Inno Setup silent
-  parameters.
+- PostgreSQL is not enabled in this release.
 - Legal pack is a draft and requires counsel review.
 - Full multi-hour soak/HA failover testing is not completed.
 
 ## Install
 
-1. Run `AccessWatch-1.5.1-setup.exe`.
+1. Run `AccessWatch-1.5.2-setup.exe`.
 2. Accept the EULA.
 3. Choose the installation type. Upgrade reuses the detected folder and skips
    the folder/database/sample-data pages.
-4. For other types, choose the folder, database and sample-data option.
+4. For Full, Client or Database, choose the folder, database and sample-data
+   option.
 5. Sign in. A clean database uses `admin` / `admin123`; change it immediately.
 
 Portable: extract the ZIP and read `README-FIRST.txt`.

@@ -1,6 +1,6 @@
-# AccessWatch 1.5.1 - Installer Manual
+# AccessWatch 1.5.2 - Installer Manual
 
-**Version:** 1.5.1  
+**Version:** 1.5.2  
 **Last updated:** 3 December 2026  
 **Support:** support.accesswatch@gmail.com  
 **Website:** https://virtualtech.id/
@@ -26,8 +26,8 @@ Use the official GitHub Releases page:
 
 https://github.com/dayax19/accesswatch-releases/releases/latest
 
-- `AccessWatch-1.5.1-setup.exe` - recommended for normal installation.
-- `AccessWatch-1.5.1-portable-win-x64.zip` - extract and run; no installer.
+- `AccessWatch-1.5.2-setup.exe` - recommended for normal installation.
+- `AccessWatch-1.5.2-portable-win-x64.zip` - extract and run; no installer.
 
 ### Unsigned binary warning
 
@@ -37,7 +37,7 @@ The current binaries are **not code-signed**. Windows SmartScreen may show
 Verify SHA-256 before running:
 
 ```powershell
-Get-FileHash .\AccessWatch-1.5.1-setup.exe -Algorithm SHA256
+Get-FileHash .\AccessWatch-1.5.2-setup.exe -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ```
 
@@ -46,7 +46,7 @@ release page. Do not disable SmartScreen globally.
 
 ## 2. Install with setup.exe
 
-1. Run `AccessWatch-1.5.1-setup.exe`.
+1. Run `AccessWatch-1.5.2-setup.exe`.
 2. The first page is the **AccessWatch EULA**. Read the summary and select
    "Saya menyetujui EULA / I accept the EULA".
 3. Choose an **installation type** (see below). This comes before the folder
@@ -58,7 +58,9 @@ release page. Do not disable SmartScreen globally.
    page.
 6. Choose the **database** (SQLite or SQL Server) and whether to include
    **sample data**. Upgrade skips both pages and keeps the existing database
-   configuration.
+   configuration. Full, Client and Database always show them, even when
+   existing AccessWatch data is detected; the existing database file is kept
+   and only `database.json` is replaced.
 7. Continue through the wizard and finish.
 
 The installer:
@@ -140,7 +142,7 @@ production.
 
 ## 5. Portable build
 
-1. Extract `AccessWatch-1.5.1-portable-win-x64.zip`.
+1. Extract `AccessWatch-1.5.2-portable-win-x64.zip`.
 2. Read `README-FIRST.txt`.
 3. Run `AccessWatch.App.exe`.
 
@@ -162,24 +164,24 @@ operator is responsible for ensuring the EULA is accepted.
 
 ```powershell
 # Full install, SQLite, empty database
-Start-Process .\AccessWatch-1.5.1-setup.exe -Wait -ArgumentList `
+Start-Process .\AccessWatch-1.5.2-setup.exe -Wait -ArgumentList `
   '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TYPE=full ' +
   '/DBPROVIDER=sqlite /DBSEED=0'
 
 # Client workstation on SQL Server with Windows authentication
-Start-Process .\AccessWatch-1.5.1-setup.exe -Wait -ArgumentList `
+Start-Process .\AccessWatch-1.5.2-setup.exe -Wait -ArgumentList `
   '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TYPE=client ' +
   '/DBPROVIDER=sqlserver /DBSERVER=sql01\ACCESSWATCH /DBNAME=AccessWatch ' +
   '/DBWINAUTH=1 /DBSEED=0'
 
 # Database / poll service host with a SQL login
-Start-Process .\AccessWatch-1.5.1-setup.exe -Wait -ArgumentList `
+Start-Process .\AccessWatch-1.5.2-setup.exe -Wait -ArgumentList `
   '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TYPE=database ' +
   '/DBPROVIDER=sqlserver /DBSERVER=sql01 /DBNAME=AccessWatch ' +
   '/DBWINAUTH=0 /DBUSER=accesswatch_app /DBPASSWORD=... /DBSEED=0'
 
 # Upgrade an existing installation and keep database.json
-Start-Process .\AccessWatch-1.5.1-setup.exe -Wait -ArgumentList `
+Start-Process .\AccessWatch-1.5.2-setup.exe -Wait -ArgumentList `
   '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /TYPE=upgrade'
 ```
 

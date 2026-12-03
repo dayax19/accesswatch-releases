@@ -2,7 +2,7 @@
 
 **Version:** 1.0  
 **Audit date:** 3 December 2026  
-**Product:** AccessWatch 1.5.1  
+**Product:** AccessWatch 1.5.2  
 **AccessWatch rights holder:** CV Virtual / Virtualtech.id  
 **Website:** https://virtualtech.id/  
 **Email:** support.accesswatch@gmail.com

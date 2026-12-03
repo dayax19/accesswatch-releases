@@ -1,6 +1,6 @@
-# AccessWatch 1.5.1 - Settings and Operations Manual
+# AccessWatch 1.5.2 - Settings and Operations Manual
 
-**Version:** 1.5.1  
+**Version:** 1.5.2  
 **Last updated:** 3 December 2026  
 **Support:** support.accesswatch@gmail.com  
 **Website:** https://virtualtech.id/
