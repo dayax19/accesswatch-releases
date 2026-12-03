@@ -53,7 +53,7 @@ pending; treat this as an evaluation build until they are finalized.
   `README-FIRST.txt`.
 - `EULA.txt` - concise EULA shown by the installer.
 - `THIRD-PARTY-NOTICES.md` - runtime license inventory and obligations,
-  including the optional bundled libVLC runtime.
+  including the bundled libVLC 3.0.24 runtime.
 - `SHA256SUMS.txt` - SHA-256 checksums for release assets.
 
 ## Manuals
