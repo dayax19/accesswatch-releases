@@ -1,16 +1,16 @@
-﻿# AccessWatch 1.4.0 â€” Release Notes
+# AccessWatch 1.4.0 " Release Notes
 
 **Status:** Public pre-release for evaluation. The legal pack and code signing
 are still being finalized. Do not treat this as a final production certification.
 
 ## What is included
 
-- `AccessWatch-1.4.0-setup.exe` â€” branded Windows installer with EULA first.
-- `AccessWatch-1.4.0-portable-win-x64.zip` â€” portable build with `legal/` and
+- `AccessWatch-1.4.0-setup.exe` " branded Windows installer with EULA first.
+- `AccessWatch-1.4.0-portable-win-x64.zip` " portable build with `legal/` and
   `README-FIRST.txt`.
-- `EULA.txt` â€” concise EULA shown by the installer.
-- `THIRD-PARTY-NOTICES.md` â€” runtime license inventory and obligations.
-- `SHA256SUMS.txt` â€” SHA-256 checksums for release assets.
+- `EULA.txt` " concise EULA shown by the installer.
+- `THIRD-PARTY-NOTICES.md` " runtime license inventory and obligations.
+- `SHA256SUMS.txt` " SHA-256 checksums for release assets.
 
 ## Highlights
 
@@ -72,7 +72,7 @@ Portable: extract the ZIP and read `README-FIRST.txt`.
 - Email: support.accesswatch@gmail.com
 - Website: https://virtualtech.id/
 
-Copyright Â© 2024â€“2026 CV Virtual / Virtualtech.id. All rights reserved.
+Copyright (c) 2024"2026 CV Virtual / Virtualtech.id. All rights reserved.
 AccessWatch is proprietary freeware, closed source.
 
 
