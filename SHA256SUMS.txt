@@ -1,0 +1,2 @@
+4098743e2e5dcc1089ebfc344bf07a2ad97f4afeca12bdb92673ad9ef0cb7a3d  AccessWatch-1.4.0-setup.exe
+6640c35f52cd2b995c6173dd601a9300cdf50ef4cb9e416ed5129255673e8db4  AccessWatch-1.4.0-portable-win-x64.zip

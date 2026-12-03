@@ -1,0 +1,62 @@
+﻿ACCESSWATCH END USER LICENSE AGREEMENT (EULA) - RINGKASAN
+Versi 1.0 - 3 Desember 2026
+
+Pemberi Lisensi: CV Virtual / Virtualtech.id
+Email: support.accesswatch@gmail.com
+Website: https://virtualtech.id/
+
+Dengan memilih "Saya menyetujui EULA", Anda menyetujui EULA lengkap
+AccessWatch yang disertakan di folder "legal" pada instalasi
+(legal/id/01-EULA.md dan legal/en/01-EULA.md). Ringkasan ini membantu Anda
+membaca poin utama; EULA lengkap tetap menjadi acuan.
+
+1. LISENSI
+AccessWatch adalah proprietary freeware, closed source. AccessWatch gratis
+digunakan untuk penggunaan pribadi, pendidikan, penelitian, pengujian, dan
+operasional internal perusahaan. Lisensi terbatas, non-eksklusif, tidak dapat
+dialihkan, dan hanya untuk penggunaan sesuai EULA.
+
+2. LARANGAN
+Anda tidak boleh menjual, menyewakan, menyublisensikan, mendistribusikan,
+membundel komersial, atau mengklaim AccessWatch sebagai produk Anda tanpa izin
+tertulis. Anda tidak boleh memodifikasi, mendekompilasi, atau melakukan reverse
+engineering di luar hak yang diwajibkan hukum, menghapus notice hak cipta, atau
+menggunakan merek AccessWatch tanpa izin.
+
+3. SOURCE CODE
+Source code, struktur internal, algoritma, desain, dan komponen proprietary
+tetap milik CV Virtual / Virtualtech.id. Tidak ada hak source code yang
+dialihkan kepada pengguna.
+
+4. SUPPORT DAN LAYANAN
+Lisensi gratis tidak otomatis mencakup support, training, konsultasi,
+integrasi, maintenance, atau jaminan waktu respons. Layanan tersebut tersedia
+secara terpisah berdasarkan perjanjian. Donasi bersifat sukarela, bukan syarat
+penggunaan, dan tidak membeli kepemilikan atau hak distribusi.
+
+5. DATA DAN BACKUP
+Anda bertanggung jawab atas backup database, konfigurasi, penyimpanan backup,
+pengujian restore, keamanan server, dan kepatuhan hukum perlindungan data.
+AccessWatch tidak menjamin bebas error atau selalu tersedia.
+
+6. KEAMANAN ACCESS CONTROL
+AccessWatch adalah alat bantu, bukan satu-satunya jaminan keamanan fisik.
+Anda harus menguji konfigurasi, memiliki prosedur darurat, dan menyediakan
+pengamanan independen untuk fire alarm, emergency release, fire suppression,
+atau sistem keselamatan jiwa lainnya.
+
+7. DISCLAIMER DAN TANGGUNG JAWAB
+Sejauh diizinkan hukum, AccessWatch disediakan "AS IS" dan "AS AVAILABLE".
+Pemberi Lisensi tidak bertanggung jawab atas kehilangan data, keuntungan,
+gangguan bisnis, atau kerugian tidak langsung. Pembatasan tidak berlaku untuk
+kesengajaan, penipuan, kelalaian berat, kematian/cedera, atau hak konsumen yang
+tidak dapat dikesampingkan.
+
+8. HUKUM DAN SENGKETA
+EULA diatur oleh hukum Republik Indonesia. Sengketa diselesaikan melalui
+pengadilan yang berwenang di Indonesia atau BANI jika disepakati. Untuk
+pengguna internasional, hukum wajib setempat tetap berlaku dan para pihak dapat
+menyepakati arbitrase SIAC/BANI untuk transaksi B2B.
+
+Dengan melanjutkan, Anda menyatakan telah membaca ringkasan ini dan menyetujui
+EULA lengkap AccessWatch.
