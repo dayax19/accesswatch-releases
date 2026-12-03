@@ -30,6 +30,29 @@ See the **Releases** page:
 Portable: extract the ZIP, read `README-FIRST.txt`, and run
 `AccessWatch.App.exe`.
 
+## Unsigned pre-release (important)
+
+These binaries are not code-signed yet. Windows SmartScreen may show
+"Unknown publisher" or "Windows protected your PC".
+
+Verify the SHA-256 before running:
+
+```powershell
+Get-FileHash .\AccessWatch-1.4.0-setup.exe -Algorithm SHA256
+Get-Content .\SHA256SUMS.txt
+```
+
+Expected hashes for this release:
+
+- `AccessWatch-1.4.0-setup.exe`: `4098743e2e5dcc1089ebfc344bf07a2ad97f4afeca12bdb92673ad9ef0cb7a3d`
+- `AccessWatch-1.4.0-portable-win-x64.zip`: `6640c35f52cd2b995c6173dd601a9300cdf50ef4cb9e416ed5129255673e8db4`
+
+If the hash matches and you downloaded from this official release page, you may
+choose "More info" > "Run anyway". Do not disable SmartScreen globally.
+A matching hash proves file integrity, not that the app is risk-free.
+
+Code signing is optional for this free release. It will be added when a
+certificate is available; it is not a license fee.
 ## Legal
 
 - EULA summary: [EULA.txt](EULA.txt)
@@ -53,4 +76,5 @@ Portable: extract the ZIP, read `README-FIRST.txt`, and run
   yet implemented.
 - Legal documents require counsel review and completion of entity details before
   public publication.
+
 
