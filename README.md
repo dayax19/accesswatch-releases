@@ -55,29 +55,43 @@ directory. The database itself is kept.
 Portable: extract the ZIP, read `README-FIRST.txt`, and run
 `AccessWatch.App.exe`.
 
-## Unsigned release (important)
+## Code signing and verification
 
-These binaries are not code-signed yet. Windows SmartScreen may show
-"Unknown publisher" or "Windows protected your PC".
-
-Verify the SHA-256 before running:
+The 1.5.5 installer is signed by `CN=CV Virtual / Virtualtech.id`
+(thumbprint `82F13AED8B4CB379A4F1A4117FB54B6483964EA0`, valid to 2029-12-03)
+and timestamped by DigiCert. Verify:
 
 ```powershell
-Get-FileHash .\AccessWatch-1.5.5-setup.exe -Algorithm SHA256
-Get-Content .\SHA256SUMS.txt
+Get-AuthenticodeSignature .\AccessWatch-1.5.5-setup.exe |
+  Format-List Status, SignerCertificate, TimeStamperCertificate
 ```
 
-Expected hashes for this release:
+Status must be `Valid`. Then compare the hash with `SHA256SUMS.txt`:
 
-- `AccessWatch-1.5.5-setup.exe`: `fb0a6e2354453e28557e21b87f6366a10ca8dd8971a125c43158b170451ac0de`
+- `AccessWatch-1.5.5-setup.exe`: `80e74dbc692c4e46d7a9c30b9f7f36fd0e10a4fe129f05db10754440a52dacbf`
 - `AccessWatch-1.5.5-portable-win-x64.zip`: `b0e16a3315c9157aaaa76acce4066d8557883496a7c2f10c4f8929d96cf14cbb`
 
-If the hash matches and you downloaded from this official release page, you may
-choose "More info" > "Run anyway". Do not disable SmartScreen globally.
-A matching hash proves file integrity, not that the app is risk-free.
+The portable ZIP cannot be signed as an archive; verify it with SHA-256.
 
-Code signing will be added when a Public Trust OV certificate is available; it
-is not a license fee.
+## Microsoft Store and winget
+
+- Microsoft Store `1.0.0.0` is in certification. The Store link will be added
+  here when the listing is live.
+- winget package `Virtualtech.AccessWatch` 1.5.5 has been submitted
+  ([PR #498021](https://github.com/microsoft/winget-pkgs/pull/498021)).
+  Until it is merged, use the GitHub installer.
+
+## Community
+
+- **Discussions:** https://github.com/dayax19/accesswatch-releases/discussions
+  - Announcements, Q&A, Ideas, Show and tell
+- Guides: https://accesswatch.virtualtech.id/panduan.html
+- Support policy: https://accesswatch.virtualtech.id/support-policy.html
+- Report a bug: https://accesswatch.virtualtech.id/report-bug
+- Email: support.accesswatch@gmail.com
+
+The Community Edition is free. Community support is self-service; professional
+services and support contracts are optional.
 
 ## Legal
 
@@ -89,12 +103,13 @@ is not a license fee.
 ## Support
 
 - Email: support.accesswatch@gmail.com
-- Website: https://virtualtech.id/
+- Website: https://accesswatch.virtualtech.id/
+- Discussions: https://github.com/dayax19/accesswatch-releases/discussions
 
 ## Status and limitations
 
-- This is a **public release** (unsigned). Code signing and legal review are
-  still pending; treat it as an evaluation build until they are finalized.
+- This is a public release. The installer is signed; the Store listing and
+  final legal review are still pending.
 - Windows 11 and Windows Server 2019/2022+ are supported by design but not
   certified on this machine.
 - Legacy per-user SQLite data is not migrated automatically to
